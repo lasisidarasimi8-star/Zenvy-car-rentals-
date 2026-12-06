@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zenvy Luxury Rentals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #15171B;
+  --ink-2: #1F2228;
+  --bone: #F4EFE7;
+  --stone: #E7E0D4;
+  --brass: #A8844A;
+  --brass-deep: #8A6A36;
+  --slate: #5A6070;
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(20px, 5vw, 64px);
+  box-sizing: border-box;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  background: var(--bone);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.wrap { width: min(1200px, 100% - var(--gutter) * 2); margin-inline: auto; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--ink); color: var(--bone);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { font: 600 26px/1 var(--serif); letter-spacing: 0.02em; text-decoration: none; }
+.logo span { color: var(--brass); }
+.nav { display: flex; gap: 28px; font-size: 15px; }
+.nav a { text-decoration: none; opacity: 0.82; }
+.nav a:hover { opacity: 1; }
+.btn {
+  display: inline-block; padding: 14px 26px; border-radius: 2px;
+  font: 600 15px/1 var(--sans); text-decoration: none; border: 1px solid transparent;
+  cursor: pointer; transition: background-color .2s, color .2s, border-color .2s;
+}
+.btn-brass { background: var(--brass); color: var(--ink); }
+.btn-brass:hover { background: var(--bone); }
+.btn-line { border-color: currentColor; background: transparent; color: inherit; }
+.btn-line:hover { background: var(--bone); color: var(--ink); }
+.menu-toggle { display: none; background: none; border: 0; color: inherit; font: 500 15px var(--sans); cursor: pointer; }
+
+/* Hero */
+.hero { background: var(--ink); color: var(--bone); padding: clamp(56px, 9vw, 120px) 0 0; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: end; }
+.hero h1 {
+  font: 500 clamp(52px, 7.6vw, 104px)/0.98 var(--serif);
+  letter-spacing: -0.01em; margin: 0 0 28px;
+}
+.hero p.lede { font-size: 19px; max-width: 46ch; opacity: 0.85; margin: 0 0 36px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.search {
+  background: var(--bone); color: var(--ink); padding: 28px;
+  border-radius: 2px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6);
+}
+.search h2 { font: 600 26px/1.1 var(--serif); margin: 0 0 18px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 14px; font-weight: 500; color: var(--slate); }
+input, select, textarea {
+  font: 400 16px var(--sans); color: var(--ink); background: #fff;
+  border: 1px solid #CFC6B7; border-radius: 2px; padding: 12px 14px; width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--brass); outline-offset: 0; border-color: var(--brass); }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.search .btn { width: 100%; text-align: center; background: var(--ink); color: var(--bone); }
+.search .btn:hover { background: var(--brass-deep); }
+
+.hero-strip {
+  margin-top: clamp(56px, 8vw, 104px); border-top: 1px solid rgba(244,239,231,.14);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.hero-strip div { padding: 26px 24px 30px 0; font-size: 15px; opacity: .85; }
+.hero-strip strong { display: block; font: 500 34px/1 var(--serif); color: var(--brass); margin-bottom: 8px; }
+
+/* Sections */
+section { padding: clamp(72px, 9vw, 120px) 0; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+h2.title { font: 500 clamp(40px, 5vw, 60px)/1.02 var(--serif); margin: 0; max-width: 16ch; }
+.section-head p { max-width: 44ch; margin: 0; color: var(--slate); }
+
+/* Fleet */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+.chip {
+  font: 500 15px var(--sans); padding: 10px 18px; border-radius: 999px;
+  border: 1px solid #C9BFAE; background: transparent; color: var(--ink); cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+.fleet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.car { background: #fff; border: 1px solid #E0D8CA; display: flex; flex-direction: column; }
+.car-art {
+  height: 190px; background: linear-gradient(160deg, var(--stone), #D8CEBC);
+  display: grid; place-items: center; color: var(--slate);
+}
+.car-art span { font: 500 italic 22px var(--serif); }
+.car-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+.car-class { font-size: 14px; color: var(--brass-deep); font-weight: 600; margin: 0 0 6px; }
+.car h3 { font: 600 28px/1.1 var(--serif); margin: 0 0 10px; }
+.car p { margin: 0 0 16px; color: var(--slate); font-size: 15px; }
+.specs { list-style: none; padding: 14px 0 0; margin: 0 0 20px; border-top: 1px solid #E8E1D5; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px; }
+.car-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.price { font: 600 30px/1 var(--serif); }
+.price small { font: 400 14px var(--sans); color: var(--slate); }
+.car-foot button { padding: 11px 16px; font-size: 14px; }
+.car[hidden] { display: none; }
+
+/* Why / how */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+.points { display: grid; gap: 0; border-top: 1px solid #CFC6B7; }
+.points div { padding: 26px 0; border-bottom: 1px solid #CFC6B7; }
+.points h3 { font: 600 24px/1.2 var(--serif); margin: 0 0 6px; }
+.points p { margin: 0; color: var(--slate); }
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 0 0 32px; }
+.steps li::before { counter-increment: s; content: counter(s); font: 500 40px/1 var(--serif); color: var(--brass); }
+.steps h3 { font: 600 22px/1.2 var(--serif); margin: 4px 0 6px; }
+.steps p { margin: 0; color: var(--slate); }
+
+/* Policies */
+.policies { background: var(--stone); }
+.policy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+details { border-bottom: 1px solid #C9BFAE; }
+details:first-child { border-top: 1px solid #C9BFAE; }
+summary {
+  cursor: pointer; list-style: none; padding: 22px 36px 22px 0; position: relative;
+  font: 600 22px/1.25 var(--serif);
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 0; top: 16px; font: 400 28px/1 var(--sans); color: var(--brass-deep); }
+details[open] summary::after { content: "\2212"; }
+details p { margin: 0 0 24px; color: var(--slate); padding-right: 24px; }
+
+/* Locations */
+.locations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.loc { border-top: 2px solid var(--ink); padding-top: 22px; }
+.loc h3 { font: 600 26px/1.1 var(--serif); margin: 0 0 8px; }
+.loc p { margin: 0 0 6px; color: var(--slate); font-size: 15px; }
+
+/* Booking */
+.booking { background: var(--ink); color: var(--bone); }
+.booking .title { color: var(--bone); }
+.booking-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
+.booking-info p { opacity: .8; }
+.booking-info ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+.booking-info li { padding-left: 20px; position: relative; opacity: .9; }
+.booking-info li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 8px; height: 1px; background: var(--brass); }
+form.request { background: var(--bone); color: var(--ink); padding: clamp(24px, 4vw, 40px); }
+form.request .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+form.request .field label { color: var(--slate); }
+.error { color: #9A2E24; font-size: 14px; margin: -6px 0 12px; min-height: 0; }
+.error:empty { display: none; }
+.request .btn { background: var(--ink); color: var(--bone); border: 0; width: 100%; font-size: 16px; padding: 16px; }
+.request .btn:hover { background: var(--brass-deep); }
+.thanks { display: none; padding: 40px 0; }
+.thanks h3 { font: 600 34px/1.1 var(--serif); margin: 0 0 12px; }
+.thanks p { margin: 0; color: var(--slate); }
+.request.sent .fields { display: none; }
+.request.sent .thanks { display: block; }
+
+/* Footer */
+footer { background: #0F1114; color: rgba(244,239,231,.72); padding: 64px 0 40px; font-size: 15px; }
+.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+footer h4 { font: 600 18px var(--serif); color: var(--bone); margin: 0 0 12px; }
+footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--bone); }
+.legal { margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(244,239,231,.12); font-size: 13px; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid, .split, .booking-grid, .policy-grid { grid-template-columns: 1fr; }
+  .fleet, .locations { grid-template-columns: 1fr 1fr; }
+  .hero-strip { grid-template-columns: 1fr 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .nav { display: none; }
+  .nav.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--ink); padding: 8px var(--gutter) 24px; gap: 18px; }
+  .menu-toggle { display: block; }
+}
+@media (max-width: 620px) {
+  .fleet, .locations, .row-2, form.request .row-3 { grid-template-columns: 1fr; }
+  .hero-strip { grid-template-columns: 1fr 1fr; }
+  .site-header .btn { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+.chat-toggle { position: fixed; right: 20px; bottom: 20px; z-index: 30; background: var(--brass); color: var(--ink); border: 0; padding: 14px 20px; font: 600 15px var(--sans); border-radius: 2px; cursor: pointer; box-shadow: 0 12px 30px -12px rgba(0,0,0,.5); }
+.chat-toggle:hover { background: var(--bone); }
+.chat-panel { position: fixed; right: 20px; bottom: 80px; z-index: 30; width: 340px; max-width: calc(100vw - 40px); height: 460px; max-height: 70vh; background: #fff; border: 1px solid #CFC6B7; display: none; flex-direction: column; box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); }
+.chat-panel.open { display: flex; }
+.chat-head { background: var(--ink); color: var(--bone); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.chat-close { background: none; border: 0; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.chat-log { flex: 1; overflow-y: auto; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.msg { padding: 10px 14px; max-width: 85%; font-size: 15px; line-height: 1.5; }
+.msg.bot { background: var(--stone); justify-self: start; }
+.msg.me { background: var(--ink); color: var(--bone); justify-self: end; }
+.chat-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.chat-chips button { font: 500 13px var(--sans); padding: 7px 12px; border: 1px solid #C9BFAE; background: none; border-radius: 999px; cursor: pointer; color: var(--ink); }
+.chat-chips button:hover { background: var(--stone); }
+.chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #E0D8CA; }
+.chat-form input { padding: 10px 12px; }
+.chat-form button { background: var(--ink); color: var(--bone); border: 0; padding: 0 16px; font: 600 14px var(--sans); cursor: pointer; }
+@media (max-width: 620px) { .chat-panel { right: 12px; left: 12px; width: auto; bottom: 76px; } .chat-toggle { right: 12px; bottom: 12px; } }
+.chat-panel { display: flex; visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+.chat-panel.open { visibility: visible; opacity: 1; transform: none; }
+.msg { animation: rise .3s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.btn, .chip, .chat-toggle, .chat-chips button, .chat-form button { transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.btn:active, .chip:active, .chat-toggle:active { transform: translateY(1px); }
+.car { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+.car:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(0,0,0,.45); }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .msg { animation: none; } .car:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" id="top">Zenvy<span>.</span></a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#fleet">Fleet</a>
+      <a href="#how">How it works</a>
+      <a href="#policies">Policies</a>
+      <a href="#locations">Locations</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;gap:14px;align-items:center">
+      <a class="btn btn-brass" href="#booking">Check availability</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>The car you pictured, ready when you are.</h1>
+        <p class="lede">Luxury vehicles and a team you can reach by phone or WhatsApp. Send a request any time, day or night.</p>
+        <div class="hero-actions">
+          <a class="btn btn-brass" href="#fleet">Browse the fleet</a>
+          <a class="btn btn-line" href="#policies" style="color:var(--bone)">Rental policies</a>
+          <a class="btn btn-line" href="https://wa.me/2348083220478" target="_blank" rel="noopener" style="color:var(--bone)">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <form class="search" id="quick-search" aria-labelledby="qs-title">
+        <h2 id="qs-title">Find a vehicle</h2>
+        <div class="field">
+          <label for="qs-location">Pickup location</label>
+          <select id="qs-location">
+            <option>Ikeja GRA, Lagos</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="qs-pickup">Pickup date</label>
+            <input id="qs-pickup" type="date" required>
+          </div>
+          <div class="field">
+            <label for="qs-return">Return date</label>
+            <input id="qs-return" type="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="qs-class">Vehicle class</label>
+          <select id="qs-class">
+            <option value="all">All classes</option>
+            <option value="sport">Sport</option>
+            <option value="suv">Luxury SUV</option>
+            <option value="sedan">Executive sedan</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Search availability</button>
+      </form>
+    </div>
+    <div class="hero-strip">
+      <div><strong>24/7</strong>Online requests</div>
+      <div><strong>WhatsApp</strong>Quick replies</div>
+      <div><strong>Lagos</strong>Based in Ikeja GRA</div>
+      <div><strong>Luxury</strong>Sport, SUV, and sedan</div>
+    </div>
+  </div>
+</section>
+
+<section id="fleet">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="title">Our fleet</h2>
+      <p>Ask us for current vehicles, rates, and availability.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by class">
+      <button class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="sport" aria-pressed="false">Sport</button>
+      <button class="chip" data-filter="suv" aria-pressed="false">Luxury SUV</button>
+      <button class="chip" data-filter="sedan" aria-pressed="false">Executive sedan</button>
+    </div>
+    <div class="fleet" id="fleet-grid">
+      <article class="car" data-class="sport">
+        <div class="car-art"><span>Sport coupe</span></div>
+        <div class="car-body">
+          <p class="car-class">Sport</p>
+          <h3>Sport coupe</h3>
+          <p>Ask us about the models available in this class.</p>
+          <ul class="specs"><li>Details on request</li></ul>
+          <div class="car-foot"><div class="price">Rate on request</div><a class="btn btn-line" href="#booking">Reserve</a></div>
+        </div>
+      </article>
+      <article class="car" data-class="suv">
+        <div class="car-art"><span>Luxury SUV</span></div>
+        <div class="car-body">
+          <p class="car-class">Luxury SUV</p>
+          <h3>Luxury SUV</h3>
+          <p>Ask us about the models available in this class.</p>
+          <ul class="specs"><li>Details on request</li></ul>
+          <div class="car-foot"><div class="price">Rate on request</div><a class="btn btn-line" href="#booking">Reserve</a></div>
+        </div>
+      </article>
+      <article class="car" data-class="sedan">
+        <div class="car-art"><span>Executive sedan</span></div>
+        <div class="car-body">
+          <p class="car-class">Executive sedan</p>
+          <h3>Executive sedan</h3>
+          <p>Ask us about the models available in this class.</p>
+          <ul class="specs"><li>Details on request</li></ul>
+          <div class="car-foot"><div class="price">Rate on request</div><a class="btn btn-line" href="#booking">Reserve</a></div>
+        </div>
+      </article>
+      <article class="car" data-class="sport">
+        <div class="car-art"><span>Convertible</span></div>
+        <div class="car-body">
+          <p class="car-class">Sport</p>
+          <h3>Convertible</h3>
+          <p>Ask us about the models available in this class.</p>
+          <ul class="specs"><li>Details on request</li></ul>
+          <div class="car-foot"><div class="price">Rate on request</div><a class="btn btn-line" href="#booking">Reserve</a></div>
+        </div>
+      </article>
+      <article class="car" data-class="suv">
+        <div class="car-art"><span>Luxury SUV</span></div>
+        <div class="car-body">
+          <p class="car-class">Luxury SUV</p>
+          <h3>Luxury SUV</h3>
+          <p>Ask us about the models available in this class.</p>
+          <ul class="specs"><li>Details on request</li></ul>
+          <div class="car-foot"><div class="price">Rate on request</div><a class="btn btn-line" href="#booking">Reserve</a></div>
+        </div>
+      </article>
+      <article class="car" data-class="sedan">
+        <div class="car-art"><span>Grand sedan</span></div>
+        <div class="car-body">
+          <p class="car-class">Executive sedan</p>
+          <h3>Grand sedan</h3>
+          <p>Ask us about the models available in this class.</p>
+          <ul class="specs"><li>Details on request</li></ul>
+          <div class="car-foot"><div class="price">Rate on request</div><a class="btn btn-line" href="#booking">Reserve</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:#fff">
+  <div class="wrap split">
+    <div>
+      <h2 class="title">Why rent with Zenvy</h2>
+      <div class="points" style="margin-top:40px">
+        <div><h3>Clear answers</h3><p>Our policies are on this page, and our team is one message away on WhatsApp.</p></div>
+        <div><h3>Simple requests</h3><p>Send your dates, vehicle class, and driver details online, and our team will reply.</p></div>
+        <div><h3>Ask before you book</h3><p>Questions about driver requirements, deposits, or changes are answered before you confirm.</p></div>
+      </div>
+    </div>
+    <div style="padding-top:12px">
+      <h2 class="title" style="font-size:clamp(32px,4vw,44px)">How it works</h2>
+      <ol class="steps" style="margin-top:40px">
+        <li><div><h3>Choose a vehicle</h3><p>Filter by class, pickup location, and dates.</p></div></li>
+        <li><div><h3>Send your request</h3><p>Add your driver details, and our team will reply to confirm availability.</p></div></li>
+        <li><div><h3>Pick up and drive</h3><p>Confirm your pickup details with our team.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="policies" id="policies">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="title">Rental policies</h2>
+      <p>The essentials, stated plainly. Ask us if anything here is unclear before you book.</p>
+    </div>
+    <div class="policy-grid">
+      <details open>
+        <summary>Driver age and license</summary>
+        <p>Drivers must be at least [minimum age] and have held a valid driving license for [number] years.</p>
+      </details>
+      <details>
+        <summary>Security deposit</summary>
+        <p>A refundable deposit of [deposit amount] is held on a card at pickup and released after the car is returned.</p>
+      </details>
+      <details>
+        <summary>Insurance and protection</summary>
+        <p>[Describe the insurance and protection options you offer, and what is included.]</p>
+      </details>
+      <details>
+        <summary>Mileage</summary>
+        <p>[Describe your mileage policy.]</p>
+      </details>
+      <details>
+        <summary>Fuel policy</summary>
+        <p>[Describe your fuel policy.]</p>
+      </details>
+      <details>
+        <summary>Changes and cancellations</summary>
+        <p>[Describe your cancellation and change terms.]</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="locations">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="title">Pickup locations</h2>
+      <p>Visit our Lagos office, or ask our team about other pickup points.</p>
+    </div>
+    <div class="locations">
+      <div class="loc"><h3>Ikeja GRA</h3><p>3 Oduduwa Way, Ikeja GRA, Lagos</p><p>Ask our team for opening hours.</p></div>
+      
+      
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="wrap booking-grid">
+    <div class="booking-info">
+      <h2 class="title">Request your reservation</h2>
+      <p>Tell us what you need. Our team will reply to confirm availability and your final price.</p>
+      <ul>
+        <li>No payment is taken until you confirm.</li>
+        <li>Your details are used only for this reservation.</li>
+        <li>Prefer to talk? Call us during office hours, or <a href="https://wa.me/2348083220478" target="_blank" rel="noopener" style="color:var(--brass)">message us on WhatsApp</a>.</li>
+      </ul>
+    </div>
+    <form class="request" id="booking-form" novalidate>
+      <div class="fields">
+        <div class="row-3">
+          <div class="field">
+            <label for="b-location">Pickup location</label>
+            <select id="b-location" required>
+              <option value="">Select</option>
+              <option>Ikeja GRA, Lagos</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="b-pickup">Pickup date</label>
+            <input id="b-pickup" type="date" required>
+          </div>
+          <div class="field">
+            <label for="b-return">Return date</label>
+            <input id="b-return" type="date" required>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="b-class">Vehicle class</label>
+            <select id="b-class" required>
+              <option value="">Select</option>
+              <option value="sport">Sport</option>
+              <option value="suv">Luxury SUV</option>
+              <option value="sedan">Executive sedan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="b-age">Driver age</label>
+            <input id="b-age" type="number" min="18" max="99" required>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="b-name">Full name</label>
+            <input id="b-name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="b-email">Email</label>
+            <input id="b-email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-phone">Phone</label>
+          <input id="b-phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="b-notes">Notes (optional)</label>
+          <textarea id="b-notes" rows="3"></textarea>
+        </div>
+        <p class="error" id="form-error" role="alert"></p>
+        <button class="btn" type="submit">Send reservation request</button>
+      </div>
+      <div class="thanks" role="status">
+        <h3>Request received.</h3>
+        <p>Thank you. Our team will reply to confirm availability and your final price.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="color:var(--bone)">Zenvy<span>.</span></div>
+        <p style="margin-top:14px;max-width:34ch">Luxury vehicle rentals in Lagos. Reach us by phone or WhatsApp.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+2348083220478">0808 322 0478</a></li>
+          <li><a href="https://wa.me/2348083220478" target="_blank" rel="noopener">WhatsApp: 0808 322 0478</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#fleet">Fleet</a></li>
+          <li><a href="#policies">Policies</a></li>
+          <li><a href="#locations">Locations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#policies">Driver requirements</a></li>
+          <li><a href="#policies">Changes and cancellations</a></li>
+          <li><a href="#booking">Contact support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">© 2026 Zenvy Luxury Rentals.</div>
+  </div>
+</footer>
+
+<button class="chat-toggle" id="chat-toggle" aria-expanded="false" aria-controls="chat-panel">Ask Zenvy</button>
+<div class="chat-panel" id="chat-panel" role="dialog" aria-label="Zenvy assistant">
+  <div class="chat-head"><span>Zenvy assistant</span><button class="chat-close" id="chat-close" aria-label="Close chat">&times;</button></div>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <div class="chat-chips" id="chat-chips"></div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" type="text" placeholder="Ask about policies, pickup, or cars" aria-label="Your question" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  // Mobile menu
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', e => {
+    if (e.target.tagName === 'A') { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // Fleet filter
+  const chips = document.querySelectorAll('.chip');
+  const cars = document.querySelectorAll('#fleet-grid .car');
+  function applyFilter(value) {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === value)));
+    cars.forEach(car => { car.hidden = value !== 'all' && car.dataset.class !== value; });
+  }
+  chips.forEach(c => c.addEventListener('click', () => applyFilter(c.dataset.filter)));
+
+  // Quick search hands off to the booking form
+  const qs = document.getElementById('quick-search');
+  qs.addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('b-location').value = document.getElementById('qs-location').value;
+    document.getElementById('b-pickup').value = document.getElementById('qs-pickup').value;
+    document.getElementById('b-return').value = document.getElementById('qs-return').value;
+    const cls = document.getElementById('qs-class').value;
+    document.getElementById('b-class').value = cls === 'all' ? '' : cls;
+    document.getElementById('booking').scrollIntoView();
+    document.getElementById('b-age').focus();
+  });
+
+  // Booking form validation
+  const form = document.getElementById('booking-form');
+  const errorBox = document.getElementById('form-error');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const pickup = document.getElementById('b-pickup').value;
+    const ret = document.getElementById('b-return').value;
+    const age = Number(document.getElementById('b-age').value);
+    const email = document.getElementById('b-email').value.trim();
+    let msg = '';
+    if (!form.checkValidity()) msg = 'Complete the highlighted fields to send your request.';
+    else if (ret < pickup) msg = 'Return date must be on or after the pickup date.';
+    else if (age < 25) msg = 'Drivers under 25 must contact us before booking.';
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) msg = 'Enter a valid email address.';
+    errorBox.textContent = msg;
+    if (msg) return;
+    const v = id => document.getElementById(id).value.trim();
+    const summary = [
+      'New reservation request',
+      'Name: ' + v('b-name'),
+      'Phone: ' + v('b-phone'),
+      'Email: ' + v('b-email'),
+      'Pickup location: ' + v('b-location'),
+      'Pickup date: ' + v('b-pickup'),
+      'Return date: ' + v('b-return'),
+      'Vehicle class: ' + v('b-class'),
+      'Driver age: ' + v('b-age'),
+      'Notes: ' + (v('b-notes') || 'None')
+    ].join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(summary).catch(() => {});
+    const payload = {
+      name: v('b-name'), phone: v('b-phone'), email: v('b-email'),
+      location: v('b-location'), pickup: v('b-pickup'), return: v('b-return'),
+      vehicle: v('b-class'), age: v('b-age'), notes: v('b-notes')
+    };
+    fetch('/.netlify/functions/reserve', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(r => { if (!r.ok) throw new Error('reservation service unavailable'); form.classList.add('sent'); })
+      .catch(() => {
+        window.open('https://wa.me/2348083220478?text=' + encodeURIComponent(summary), '_blank', 'noopener');
+        form.classList.add('sent');
+      });
+  });
+
+  // Zenvy assistant: scripted answers only, from the policies on this page
+  const KB = [
+    { p: 'driver|young|under 25|\\bage\\b|licen', a: 'Our team confirms driver age and license requirements for each booking. Message us on WhatsApp at 0808 322 0478 to check yours.' },
+    { p: 'deposit|\\bhold\\b', a: 'Our team confirms the deposit for your vehicle when they confirm your booking.' },
+    { p: 'insur|coverage|damage', a: 'Our team explains the insurance options before you confirm your booking.' },
+    { p: 'mile|\\bkm\\b', a: 'Our team confirms the mileage terms for your vehicle before you book.' },
+    { p: 'fuel|petrol|\\bgas\\b|tank', a: 'Our team explains the fuel policy when they confirm your booking.' },
+    { p: 'cancel|chang|modif|refund', a: 'Our team confirms cancellation and change terms before you pay.' },
+    { p: 'pick ?up|location|airport|office|address|where', a: 'Our listed office is at 3 Oduduwa Way, Ikeja GRA, Lagos. Ask our team about other pickup points or delivery for your address.' },
+    { p: '\\bhours?\\b|\\bopen|close|what time', a: 'Our team can confirm opening hours. Message us on WhatsApp at 0808 322 0478.' },
+    { p: 'price|rate|cost|how much|\\bfee', a: 'Ask our team for current rates and availability. A team member confirms your final price before you pay.' },
+    { p: '\\bcars?\\b|vehicle|fleet|suv|sedan|sport|convertible', a: 'We offer sport cars, luxury SUVs, and executive sedans. Use the filters in the fleet section to browse by class.' },
+    { p: 'book|reserv|availab', a: 'Use the booking form on this page. Our team will reply to confirm availability and your final price.' },
+    { p: 'phone|call|contact|email|whatsapp|talk to|human|agent', a: 'You can reach our team by phone or WhatsApp at 0808 322 0478, listed in the footer.' },
+    { p: 'pay|payment|cash|transfer|card|price to pay', a: 'Your team confirms the payment options when they confirm your booking. Ask us which methods are accepted before you pay.' },
+    { p: 'document|passport|\\bid\\b|bring|need to have|requirement', a: 'Our team confirms the documents you need when they confirm your booking.' },
+    { p: 'deliver|collect|drop ?off|one way|different location', a: 'Ask our team whether delivery or collection is available for your address.' }
+  ];
+  const FALLBACK = "I don't have a confirmed answer to that. Send your question through the booking form, or message us on WhatsApp at 0808 322 0478. A person will reply.";
+  const GREETING = "Hello, I'm Zenvy's automated assistant. I can answer questions about cars, pickup, policies, and hours. For a final price or a reservation, use the booking form.";
+  const chatToggle = document.getElementById('chat-toggle');
+  const chatPanel = document.getElementById('chat-panel');
+  const chatLog = document.getElementById('chat-log');
+  const chatChips = document.getElementById('chat-chips');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+  let greeted = false;
+
+  function addMsg(text, who) {
+    const d = document.createElement('div');
+    d.className = 'msg ' + who;
+    d.textContent = text;
+    chatLog.appendChild(d);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  function answer(q) {
+    const t = q.toLowerCase();
+    if (/^(hi|hello|hey)\b/.test(t)) return GREETING;
+    const scored = KB.map(i => ({ i, s: (t.match(new RegExp(i.p, 'g')) || []).length })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 2);
+    if (!scored.length) return FALLBACK;
+    return scored.map(x => x.i.a).join(' ');
+  }
+  function ask(q) {
+    addMsg(q, 'me');
+    setTimeout(() => addMsg(answer(q), 'bot'), 250);
+  }
+  function setOpen(open) {
+    chatPanel.classList.toggle('open', open);
+    chatToggle.setAttribute('aria-expanded', String(open));
+    if (open && !greeted) { greeted = true; addMsg(GREETING, 'bot'); }
+    if (open) chatInput.focus();
+  }
+  ['Driver age', 'Deposit', 'Fuel policy', 'Pickup locations', 'Opening hours', 'Payment', 'Documents needed', 'Delivery'].forEach(label => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', () => ask(label));
+    chatChips.appendChild(b);
+  });
+  chatToggle.addEventListener('click', () => setOpen(!chatPanel.classList.contains('open')));
+  document.getElementById('chat-close').addEventListener('click', () => setOpen(false));
+  chatForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const q = chatInput.value.trim();
+    if (!q) return;
+    chatInput.value = '';
+    ask(q);
+  });
+
+  // Gentle reveal on scroll, skipped for reduced motion
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.car, .loc, .points > div, details, .hero-strip > div, .steps li').forEach(el => {
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
+</script>
+</body>
+</html>
